@@ -1,0 +1,52 @@
+---
+/**
+ * Astera V7 - Homepage
+ * Premium, architectural, legal-tech design
+ * Asymmetric layouts with storytelling lines
+ */
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import MiniSimulator from '../components/sections/MiniSimulator.astro';
+import PerChiLavoriamo from '../components/sections/PerChiLavoriamo.astro';
+import Soluzioni from '../components/sections/Soluzioni.astro';
+import MetodoAstera from '../components/sections/MetodoAstera.astro';
+import OrizzonteNormativo from '../components/sections/OrizzonteNormativo.astro';
+import CasiStudio from '../components/sections/CasiStudio.astro';
+import NumeriGaranzie from '../components/sections/NumeriGaranzie.astro';
+import CTAFinale from '../components/sections/CTAFinale.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Astera Compliance | Consulenza CAM, EPD e DNSH per le costruzioni">
+  <main class="bg-astera-white dark:bg-astera-night bg-pattern">
+    <!-- Hero Section -->
+    <Hero />
+
+    <!-- Mini Simulator - overlaps hero -->
+    <MiniSimulator />
+
+    <!-- Per Chi Lavoriamo -->
+    <PerChiLavoriamo />
+
+    <!-- Soluzioni / Services -->
+    <Soluzioni />
+
+    <!-- Metodo Astera Timeline -->
+    <MetodoAstera />
+
+    <!-- Orizzonte Normativo / Regulatory Radar -->
+    <OrizzonteNormativo />
+
+    <!-- Casi Studio -->
+    <CasiStudio />
+
+    <!-- Numeri e Garanzie -->
+    <NumeriGaranzie />
+
+    <!-- CTA Finale -->
+    <CTAFinale />
+  </main>
+
+  <!-- Footer -->
+  <Footer />
+</Layout>

@@ -1,0 +1,140 @@
+---
+/**
+ * Metodo Astera - Zig-Zag Timeline
+ * 4 steps connected by a zig-zagging teal line
+ * Line draws itself on scroll (via CSS/JS)
+ * Cards offset left-right-left-right
+ */
+
+const steps = [
+  {
+    number: '01',
+    title: 'Inquadramento & Risiko Normativo',
+    description: 'Analizziamo il bando, il contesto normativo e mappiamo tutti i rischi di esclusione. Output: mappa rischi e piano di lavoro.',
+    icon: 'search'
+  },
+  {
+    number: '02',
+    title: 'Raccolta & Normalizzazione Dati',
+    description: 'Raccogliamo tutta la documentazione necessaria: schede tecniche, certificazioni, dichiarazioni. Normalizziamo i dati in formato audit-ready.',
+    icon: 'folder_open'
+  },
+  {
+    number: '03',
+    title: 'Elaborazione & QA a quattro occhi',
+    description: 'Elaboriamo dossier, relazioni CAM, calcoli LCA. Doppio controllo qualità interno prima di ogni deliverable.',
+    icon: 'engineering'
+  },
+  {
+    number: '04',
+    title: 'Validazione & Evidence Locker™',
+    description: 'Validazione finale con checklist strutturata. Consegna in Evidence Locker: archivio sicuro e indicizzato di tutte le evidenze.',
+    icon: 'verified_user'
+  }
+];
+---
+
+<section id="metodo" class="py-24 lg:py-32 bg-astera-bg-soft dark:bg-astera-night-soft">
+  <div class="container-astera">
+    <!-- Section Header -->
+    <div class="text-center max-w-2xl mx-auto mb-20">
+      <p class="font-mono text-sm tracking-widest text-astera-teal uppercase mb-4">
+        Il nostro processo
+      </p>
+      <h2 class="font-heading text-3xl lg:text-4xl xl:text-5xl font-bold text-astera-navy dark:text-astera-text-soft mb-4">
+        Metodo Astera
+      </h2>
+      <p class="font-body text-lg text-astera-text/70 dark:text-astera-text-soft/70">
+        Un flusso chiaro, dalla prima analisi al dossier difendibile.
+      </p>
+    </div>
+
+    <!-- Zig-Zag Timeline -->
+    <div class="relative max-w-4xl mx-auto">
+      <!-- SVG Line that zig-zags -->
+      <svg
+        class="absolute inset-0 w-full h-full pointer-events-none hidden lg:block"
+        preserveAspectRatio="none"
+      >
+        <path
+          id="timeline-path"
+          class="storytelling-line line-draw"
+          d="M 50% 0
+             L 50% 80
+             Q 50% 120 30% 120
+             L 30% 280
+             Q 30% 320 50% 320
+             L 70% 320
+             Q 70% 360 70% 400
+             L 70% 520
+             Q 70% 560 50% 560
+             L 30% 560
+             Q 30% 600 30% 640
+             L 30% 760
+             Q 30% 800 50% 800
+             L 50% 100%"
+          stroke="#1BCFBF"
+          stroke-width="2"
+          fill="none"
+          opacity="0.3"
+          style="--line-length: 2000;"
+        />
+      </svg>
+
+      <!-- Timeline Steps -->
+      <div class="relative space-y-16 lg:space-y-24">
+        {steps.map((step, index) => (
+          <div
+            class={`relative flex items-center ${
+              index % 2 === 0 ? 'lg:justify-start' : 'lg:justify-end'
+            }`}
+          >
+            <!-- Card -->
+            <div
+              class={`relative lg:w-[55%] bg-astera-white dark:bg-astera-navy rounded-2xl border border-astera-border-soft dark:border-astera-navy-soft p-6 lg:p-8 shadow-sm ${
+                index % 2 === 0 ? 'lg:mr-auto' : 'lg:ml-auto'
+              }`}
+            >
+              <!-- Node circle (on the connecting line) -->
+              <div
+                class={`absolute top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-astera-teal flex items-center justify-center shadow-lg z-10 ${
+                  index % 2 === 0
+                    ? 'lg:-right-5 right-auto left-1/2 lg:left-auto -translate-x-1/2 lg:translate-x-0 -top-5 lg:top-1/2'
+                    : 'lg:-left-5 left-auto right-1/2 lg:right-auto translate-x-1/2 lg:translate-x-0 -top-5 lg:top-1/2'
+                }`}
+              >
+                <span class="text-astera-navy font-heading font-bold text-sm">{step.number}</span>
+              </div>
+
+              <!-- Content -->
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-astera-navy/5 dark:bg-astera-teal/10 flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-rounded text-2xl text-astera-navy dark:text-astera-teal">{step.icon}</span>
+                </div>
+                <div>
+                  <h3 class="font-heading text-lg lg:text-xl font-bold text-astera-navy dark:text-astera-text-soft mb-2">
+                    {step.title}
+                  </h3>
+                  <p class="font-body text-sm lg:text-base text-astera-text/70 dark:text-astera-text-soft/70">
+                    {step.description}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Mobile: center the nodes */
+  @media (max-width: 1023px) {
+    .timeline-node {
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) translateY(-50%);
+    }
+  }
+</style>

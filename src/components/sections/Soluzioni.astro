@@ -1,0 +1,126 @@
+---
+/**
+ * Soluzioni - Service Programs
+ * 2-column layout with alternating backgrounds
+ * Thin vertical teal line on the left uniting all solutions
+ */
+
+const services = [
+  {
+    id: 'cam-edil',
+    title: 'CAM Edil',
+    subtitle: 'Programma "Gara Sicura"',
+    description: 'Dossier completo per gare CAM: dalla relazione tecnica alle evidenze documentali audit-ready.',
+    icon: 'apartment'
+  },
+  {
+    id: 'cam-sa',
+    title: 'CAM SA',
+    subtitle: 'Programma "CAM Governance Operativa"',
+    description: 'Supporto a Stazioni Appaltanti per verifica conformità e gestione capitolati CAM.',
+    icon: 'account_balance'
+  },
+  {
+    id: 'cam-product',
+    title: 'CAM Product',
+    subtitle: 'Programma "Prodotto CAM-Ready"',
+    description: 'Rendere i prodotti conformi ai requisiti CAM: certificazioni, EPD, schede tecniche.',
+    icon: 'inventory_2'
+  },
+  {
+    id: 'epd',
+    title: 'EPD',
+    subtitle: 'Orchestrazione dichiarazioni ambientali',
+    description: 'Gestione completa del processo EPD: dalla raccolta dati alla pubblicazione su Program Operator.',
+    icon: 'eco'
+  },
+  {
+    id: 'iso-advisory',
+    title: 'ISO Advisory',
+    subtitle: 'Ecosistema certificativo integrato',
+    description: 'ISO 14001, ISO 50001, ISO 9001: un percorso integrato per certificazioni ambientali e qualità.',
+    icon: 'verified'
+  },
+  {
+    id: 'esg-lite',
+    title: 'ESG-Lite',
+    subtitle: 'Kit minimo vitale per PMI',
+    description: 'Il pacchetto essenziale ESG per PMI che devono dimostrare impegno ambientale senza sovrastrutture.',
+    icon: 'summarize'
+  },
+  {
+    id: 'business-analysis',
+    title: 'Business Analysis',
+    subtitle: 'Radiografia normativa e strategica',
+    description: 'Analisi approfondita del contesto normativo e delle opportunità per il tuo business.',
+    icon: 'analytics'
+  }
+];
+---
+
+<section id="soluzioni" class="py-24 lg:py-32 relative">
+  <div class="container-astera">
+    <!-- Section Header -->
+    <div class="max-w-2xl mb-16">
+      <p class="font-mono text-sm tracking-widest text-astera-teal uppercase mb-4">
+        I nostri servizi
+      </p>
+      <h2 class="font-heading text-3xl lg:text-4xl xl:text-5xl font-bold text-astera-navy dark:text-astera-text-soft mb-4">
+        Programmi di servizio
+      </h2>
+      <p class="font-body text-lg text-astera-text/70 dark:text-astera-text-soft/70">
+        Non facciamo "consulenza generica". Progettiamo programmi strutturati per risultati misurabili.
+      </p>
+    </div>
+
+    <!-- Services List with vertical line -->
+    <div class="relative">
+      <!-- Vertical teal line on the left -->
+      <div class="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-astera-teal via-astera-teal/50 to-astera-teal/20 hidden lg:block"></div>
+
+      <!-- Services Grid -->
+      <div class="lg:pl-12 space-y-0">
+        {services.map((service, index) => (
+          <div
+            class={`relative grid lg:grid-cols-2 gap-6 py-8 px-6 lg:px-8 rounded-xl transition-all duration-200 hover:bg-astera-bg-soft dark:hover:bg-astera-navy-soft/50 ${
+              index % 2 === 1 ? 'bg-astera-bg-soft/50 dark:bg-astera-navy-soft/30' : ''
+            }`}
+          >
+            <!-- Dot on the line -->
+            <div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-[calc(3rem+2px)] w-3 h-3 rounded-full bg-astera-teal border-2 border-astera-white dark:border-astera-night hidden lg:block"></div>
+
+            <!-- Title Column -->
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-astera-teal/10 flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-rounded text-2xl text-astera-teal">{service.icon}</span>
+              </div>
+              <div>
+                <h3 class="font-heading text-xl font-bold text-astera-navy dark:text-astera-text-soft">
+                  {service.title}
+                </h3>
+                <p class="font-mono text-xs text-astera-teal uppercase tracking-wider">
+                  {service.subtitle}
+                </p>
+              </div>
+            </div>
+
+            <!-- Description Column -->
+            <div class="flex items-center">
+              <p class="font-body text-astera-text/70 dark:text-astera-text-soft/70">
+                {service.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-12 lg:pl-12">
+      <a href="/soluzioni" class="btn-secondary inline-flex items-center gap-2 text-astera-navy dark:text-astera-text-soft">
+        Esplora tutti i programmi
+        <span class="material-symbols-rounded">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>

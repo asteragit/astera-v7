@@ -1,0 +1,136 @@
+---
+/**
+ * Top Navigation - Mobile Only
+ * Classic bar with logo + hamburger menu
+ * Full-screen overlay when open
+ */
+
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/soluzioni', label: 'Soluzioni' },
+  { href: '/settori', label: 'Settori' },
+  { href: '/metodo', label: 'Metodo' },
+  { href: '/casi-studio', label: 'Casi studio' },
+  { href: '/strumenti', label: 'Strumenti' },
+  { href: '/contatti', label: 'Contatti' },
+];
+---
+
+<!-- Mobile Top Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 lg:hidden bg-astera-white dark:bg-astera-night border-b border-astera-border-soft dark:border-astera-navy-soft">
+  <div class="flex items-center justify-between h-16 px-4">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-full bg-astera-teal flex items-center justify-center">
+        <span class="text-astera-navy font-heading font-bold">A</span>
+      </div>
+      <span class="font-heading font-semibold text-astera-navy dark:text-astera-text-soft">Astera</span>
+    </a>
+
+    <!-- Hamburger Button -->
+    <button
+      id="mobile-menu-btn"
+      class="p-2 rounded-lg text-astera-navy dark:text-astera-text-soft hover:bg-astera-bg-soft dark:hover:bg-astera-navy-soft transition-colors"
+      aria-label="Menu"
+    >
+      <span class="material-symbols-rounded text-2xl menu-icon">menu</span>
+      <span class="material-symbols-rounded text-2xl close-icon hidden">close</span>
+    </button>
+  </div>
+</header>
+
+<!-- Full-Screen Mobile Menu Overlay -->
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-40 lg:hidden bg-astera-white dark:bg-astera-night hidden flex-col"
+>
+  <!-- Spacer for top bar -->
+  <div class="h-16"></div>
+
+  <!-- Navigation Links -->
+  <nav class="flex-1 flex flex-col items-center justify-center gap-6 px-8">
+    {navItems.map((item, index) => (
+      <a
+        href={item.href}
+        class="mobile-nav-link font-heading text-2xl text-astera-navy dark:text-astera-text-soft hover:text-astera-teal transition-colors"
+        style={`--delay: ${index * 50}ms`}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+
+  <!-- Theme Toggle -->
+  <div class="p-8 flex justify-center">
+    <button
+      id="theme-toggle-mobile"
+      class="flex items-center gap-2 px-4 py-2 rounded-xl bg-astera-bg-soft dark:bg-astera-navy-soft text-astera-navy dark:text-astera-text-soft"
+    >
+      <span class="material-symbols-rounded theme-icon-light">light_mode</span>
+      <span class="material-symbols-rounded theme-icon-dark hidden">dark_mode</span>
+      <span class="font-body text-sm">Tema</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  /* Theme icons visibility */
+  .dark .theme-icon-light { display: none; }
+  .dark .theme-icon-dark { display: block !important; }
+
+  /* Mobile nav link animation */
+  .mobile-nav-link {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  #mobile-menu.open .mobile-nav-link {
+    animation: fadeInUp 0.4s ease-out forwards;
+    animation-delay: var(--delay);
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = menuBtn?.querySelector('.menu-icon');
+    const closeIcon = menuBtn?.querySelector('.close-icon');
+
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = mobileMenu?.classList.contains('open');
+
+      if (isOpen) {
+        mobileMenu?.classList.remove('open', 'flex');
+        mobileMenu?.classList.add('hidden');
+        menuIcon?.classList.remove('hidden');
+        closeIcon?.classList.add('hidden');
+        document.body.style.overflow = '';
+      } else {
+        mobileMenu?.classList.remove('hidden');
+        mobileMenu?.classList.add('open', 'flex');
+        menuIcon?.classList.add('hidden');
+        closeIcon?.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+
+    // Close menu on link click
+    mobileMenu?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu?.classList.remove('open', 'flex');
+        mobileMenu?.classList.add('hidden');
+        menuIcon?.classList.remove('hidden');
+        closeIcon?.classList.add('hidden');
+        document.body.style.overflow = '';
+      });
+    });
+  });
+</script>

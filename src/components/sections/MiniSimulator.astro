@@ -1,0 +1,239 @@
+---
+/**
+ * MiniSimulator - CAM Screening Tool
+ * Overlaps slightly with hero section
+ * 70% width, aligned right on desktop
+ * Interactive 3-field form with animated results
+ */
+
+const tipiSoggetto = [
+  { value: 'impresa', label: 'Impresa' },
+  { value: 'produttore', label: 'Produttore' },
+  { value: 'stazione-appaltante', label: 'Stazione Appaltante' },
+  { value: 'progettista', label: 'Progettista' },
+];
+
+const statiDocumentazione = [
+  { value: 'quasi-nulla', label: 'Quasi nulla' },
+  { value: 'parziale', label: 'Parziale' },
+  { value: 'strutturata', label: 'Strutturata' },
+];
+---
+
+<section id="simulatore" class="relative -mt-16 lg:-mt-32 pb-24 lg:pb-32">
+  <div class="container-astera">
+    <!-- Simulator Card - asymmetric positioning -->
+    <div class="lg:ml-auto lg:w-[70%]">
+      <div class="bg-astera-white dark:bg-astera-night-soft rounded-2xl border border-astera-border-soft dark:border-astera-navy-soft shadow-xl overflow-hidden">
+
+        <!-- Header -->
+        <div class="px-6 lg:px-10 pt-8 pb-6 border-b border-astera-border-soft dark:border-astera-navy-soft">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h2 class="font-heading text-2xl lg:text-3xl font-bold text-astera-navy dark:text-astera-text-soft mb-2">
+                Simulatore CAM
+              </h2>
+              <p class="font-body text-astera-text/60 dark:text-astera-text-soft/60">
+                Screening preliminare • In 60 secondi, una prima valutazione del rischio di esclusione.
+              </p>
+            </div>
+            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-astera-teal/10 flex items-center justify-center">
+              <span class="material-symbols-rounded text-2xl text-astera-teal">calculate</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form id="simulator-form" class="px-6 lg:px-10 py-8">
+          <div class="grid md:grid-cols-3 gap-6 mb-8">
+            <!-- Campo 1: Tipo Soggetto -->
+            <div>
+              <label for="tipo-soggetto" class="block font-mono text-xs uppercase tracking-wider text-astera-text/60 dark:text-astera-text-soft/60 mb-2">
+                Tipo di soggetto
+              </label>
+              <select
+                id="tipo-soggetto"
+                name="tipoSoggetto"
+                class="w-full px-4 py-3 rounded-xl bg-astera-bg-soft dark:bg-astera-navy border border-astera-border-soft dark:border-astera-navy-soft text-astera-text dark:text-astera-text-soft font-body focus:border-astera-teal focus:ring-2 focus:ring-astera-teal/20 transition-all"
+              >
+                <option value="">Seleziona...</option>
+                {tipiSoggetto.map(opt => (
+                  <option value={opt.value}>{opt.label}</option>
+                ))}
+              </select>
+            </div>
+
+            <!-- Campo 2: Tipo Gara/Progetto -->
+            <div>
+              <label for="tipo-gara" class="block font-mono text-xs uppercase tracking-wider text-astera-text/60 dark:text-astera-text-soft/60 mb-2">
+                Tipo di gara/progetto
+              </label>
+              <input
+                type="text"
+                id="tipo-gara"
+                name="tipoGara"
+                placeholder="Es. Appalto PNRR, Ristrutturazione..."
+                class="w-full px-4 py-3 rounded-xl bg-astera-bg-soft dark:bg-astera-navy border border-astera-border-soft dark:border-astera-navy-soft text-astera-text dark:text-astera-text-soft font-body placeholder:text-astera-text/40 dark:placeholder:text-astera-text-soft/40 focus:border-astera-teal focus:ring-2 focus:ring-astera-teal/20 transition-all"
+              />
+            </div>
+
+            <!-- Campo 3: Stato Documentazione -->
+            <div>
+              <label for="stato-doc" class="block font-mono text-xs uppercase tracking-wider text-astera-text/60 dark:text-astera-text-soft/60 mb-2">
+                Stato documentazione
+              </label>
+              <select
+                id="stato-doc"
+                name="statoDoc"
+                class="w-full px-4 py-3 rounded-xl bg-astera-bg-soft dark:bg-astera-navy border border-astera-border-soft dark:border-astera-navy-soft text-astera-text dark:text-astera-text-soft font-body focus:border-astera-teal focus:ring-2 focus:ring-astera-teal/20 transition-all"
+              >
+                <option value="">Seleziona...</option>
+                {statiDocumentazione.map(opt => (
+                  <option value={opt.value}>{opt.label}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="btn-primary w-full md:w-auto inline-flex items-center justify-center gap-2"
+          >
+            <span class="material-symbols-rounded text-xl">analytics</span>
+            Calcola rischio preliminare
+          </button>
+        </form>
+
+        <!-- Results Area (hidden initially) -->
+        <div id="simulator-results" class="hidden px-6 lg:px-10 pb-8">
+          <div class="relative rounded-xl border-2 border-astera-teal bg-astera-teal/5 p-6 animate-scale-in">
+            <!-- Drawing border animation effect via CSS -->
+            <div class="absolute inset-0 rounded-xl border-2 border-transparent simulator-border-draw"></div>
+
+            <!-- Risk Score -->
+            <div class="flex items-center justify-between mb-6 pb-6 border-b border-astera-border-soft dark:border-astera-navy-soft">
+              <div>
+                <p class="font-mono text-xs uppercase tracking-wider text-astera-text/60 dark:text-astera-text-soft/60 mb-1">
+                  Rischio stimato
+                </p>
+                <p class="font-heading text-4xl font-bold text-astera-gold-soft">
+                  42<span class="text-xl">/100</span>
+                </p>
+              </div>
+              <span class="px-4 py-2 rounded-full bg-astera-gold-soft/20 text-astera-gold-soft font-mono text-sm font-medium">
+                Medio-Alto
+              </span>
+            </div>
+
+            <!-- Criticità -->
+            <div class="mb-6">
+              <p class="font-mono text-xs uppercase tracking-wider text-astera-text/60 dark:text-astera-text-soft/60 mb-3">
+                Criticità probabili
+              </p>
+              <ul class="space-y-2">
+                <li class="flex items-start gap-2 text-astera-text/80 dark:text-astera-text-soft/80">
+                  <span class="material-symbols-rounded text-lg text-astera-gold-soft mt-0.5">warning</span>
+                  <span class="font-body text-sm">Relazione CAM mancante</span>
+                </li>
+                <li class="flex items-start gap-2 text-astera-text/80 dark:text-astera-text-soft/80">
+                  <span class="material-symbols-rounded text-lg text-astera-gold-soft mt-0.5">warning</span>
+                  <span class="font-body text-sm">Materiali senza EPD conformi</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Modulo Consigliato -->
+            <div class="p-4 rounded-xl bg-astera-navy/5 dark:bg-astera-navy">
+              <p class="font-mono text-xs uppercase tracking-wider text-astera-teal mb-2">
+                Modulo consigliato
+              </p>
+              <p class="font-heading font-semibold text-astera-navy dark:text-astera-text-soft">
+                CAM Edil Dossier + CAM Product Check
+              </p>
+            </div>
+
+            <!-- CTA -->
+            <div class="mt-6 flex flex-wrap gap-4">
+              <a href="/contatti" class="btn-primary inline-flex items-center gap-2">
+                Richiedi analisi completa
+                <span class="material-symbols-rounded">arrow_forward</span>
+              </a>
+              <button
+                type="button"
+                id="reset-simulator"
+                class="btn-secondary inline-flex items-center gap-2"
+              >
+                <span class="material-symbols-rounded">refresh</span>
+                Nuovo calcolo
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Vertical storytelling line connection -->
+  <div class="absolute left-1/4 top-0 bottom-0 w-px bg-gradient-to-b from-astera-teal/30 via-astera-navy-soft/20 to-transparent hidden lg:block"></div>
+</section>
+
+<style>
+  /* Border draw animation */
+  @keyframes borderDraw {
+    0% {
+      clip-path: polygon(0 0, 0 0, 0 0, 0 0);
+    }
+    25% {
+      clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    }
+    50% {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%);
+    }
+    75% {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+    100% {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  .simulator-border-draw {
+    border-color: #1BCFBF;
+    animation: borderDraw 0.8s ease-out forwards;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('simulator-form') as HTMLFormElement;
+    const results = document.getElementById('simulator-results');
+    const resetBtn = document.getElementById('reset-simulator');
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Simple validation
+      const formData = new FormData(form);
+      const tipoSoggetto = formData.get('tipoSoggetto');
+      const tipoGara = formData.get('tipoGara');
+      const statoDoc = formData.get('statoDoc');
+
+      if (!tipoSoggetto || !tipoGara || !statoDoc) {
+        alert('Compila tutti i campi per procedere.');
+        return;
+      }
+
+      // Show results with animation
+      results?.classList.remove('hidden');
+      results?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      results?.classList.add('hidden');
+      form?.reset();
+      form?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+</script>

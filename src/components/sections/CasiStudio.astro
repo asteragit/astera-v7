@@ -1,0 +1,205 @@
+---
+/**
+ * Casi Studio - Case Studies
+ * 3 cards in asymmetric layout:
+ * Row 1: 2 smaller cards
+ * Row 2: 1 large card shifted
+ */
+
+const cases = [
+  {
+    id: 'erp-urbino',
+    title: 'ERP Urbino',
+    subtitle: 'Appalto PNRR, riqualificazione ERP',
+    metric: {
+      label: 'Score CAM',
+      before: '70',
+      after: '92'
+    },
+    highlight: 'ROI 2–3x tra varianti evitate e tempi rispettati.',
+    tags: ['PNRR', 'CAM Edilizia', 'ERP']
+  },
+  {
+    id: 'erp-fermo',
+    title: 'ERP Fermo',
+    subtitle: 'Demolizione/ricostruzione 10 alloggi',
+    metric: {
+      label: 'Score CAM',
+      before: '45',
+      after: '88'
+    },
+    highlight: 'Variante serramenti evitata, risparmi 30–50k€.',
+    tags: ['Ricostruzione', 'CAM', 'Risparmio']
+  },
+  {
+    id: 'esco-repower',
+    title: 'ESCo RepowerEU',
+    subtitle: 'Avviso convenzioni – proposte bancabili',
+    metric: {
+      label: 'Rischio revoca',
+      before: 'Alto',
+      after: 'Minimo'
+    },
+    highlight: 'Riduzione del rischio di revoca fondi UE con dossier audit-proof.',
+    tags: ['RepowerEU', 'ESCo', 'Fondi UE'],
+    featured: true
+  }
+];
+---
+
+<section id="casi-studio" class="py-24 lg:py-32 bg-astera-bg-soft dark:bg-astera-night-soft">
+  <div class="container-astera">
+    <!-- Section Header -->
+    <div class="max-w-2xl mb-16">
+      <p class="font-mono text-sm tracking-widest text-astera-teal uppercase mb-4">
+        Risultati concreti
+      </p>
+      <h2 class="font-heading text-3xl lg:text-4xl xl:text-5xl font-bold text-astera-navy dark:text-astera-text-soft mb-4">
+        Casi studio
+      </h2>
+      <p class="font-body text-lg text-astera-text/70 dark:text-astera-text-soft/70">
+        Progetti reali con risultati misurabili.
+      </p>
+    </div>
+
+    <!-- Asymmetric Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Row 1: Two smaller cards -->
+      <div class="lg:col-span-5">
+        <article class="h-full bg-astera-white dark:bg-astera-navy rounded-2xl border border-astera-border-soft dark:border-astera-navy-soft p-6 lg:p-8 card-hover">
+          <!-- Tags -->
+          <div class="flex flex-wrap gap-2 mb-4">
+            {cases[0].tags.map((tag) => (
+              <span class="px-2 py-1 bg-astera-teal/10 text-astera-teal font-mono text-[10px] uppercase rounded">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <!-- Title -->
+          <h3 class="font-heading text-xl lg:text-2xl font-bold text-astera-navy dark:text-astera-text-soft mb-2">
+            {cases[0].title}
+          </h3>
+          <p class="font-body text-sm text-astera-text/60 dark:text-astera-text-soft/60 mb-6">
+            {cases[0].subtitle}
+          </p>
+
+          <!-- Metric -->
+          <div class="flex items-center gap-4 mb-6">
+            <div class="text-center">
+              <p class="font-mono text-xs text-astera-text/50 dark:text-astera-text-soft/50 uppercase mb-1">{cases[0].metric.label}</p>
+              <div class="flex items-center gap-2">
+                <span class="font-heading text-2xl text-astera-text/40 dark:text-astera-text-soft/40 line-through">{cases[0].metric.before}</span>
+                <span class="material-symbols-rounded text-astera-teal">arrow_forward</span>
+                <span class="font-heading text-3xl font-bold text-astera-teal">{cases[0].metric.after}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Highlight -->
+          <p class="font-body text-sm text-astera-text/80 dark:text-astera-text-soft/80 border-l-2 border-astera-teal pl-4">
+            {cases[0].highlight}
+          </p>
+        </article>
+      </div>
+
+      <div class="lg:col-span-5 lg:col-start-7">
+        <article class="h-full bg-astera-white dark:bg-astera-navy rounded-2xl border border-astera-border-soft dark:border-astera-navy-soft p-6 lg:p-8 card-hover">
+          <!-- Tags -->
+          <div class="flex flex-wrap gap-2 mb-4">
+            {cases[1].tags.map((tag) => (
+              <span class="px-2 py-1 bg-astera-teal/10 text-astera-teal font-mono text-[10px] uppercase rounded">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <!-- Title -->
+          <h3 class="font-heading text-xl lg:text-2xl font-bold text-astera-navy dark:text-astera-text-soft mb-2">
+            {cases[1].title}
+          </h3>
+          <p class="font-body text-sm text-astera-text/60 dark:text-astera-text-soft/60 mb-6">
+            {cases[1].subtitle}
+          </p>
+
+          <!-- Metric -->
+          <div class="flex items-center gap-4 mb-6">
+            <div class="text-center">
+              <p class="font-mono text-xs text-astera-text/50 dark:text-astera-text-soft/50 uppercase mb-1">{cases[1].metric.label}</p>
+              <div class="flex items-center gap-2">
+                <span class="font-heading text-2xl text-astera-text/40 dark:text-astera-text-soft/40 line-through">{cases[1].metric.before}</span>
+                <span class="material-symbols-rounded text-astera-teal">arrow_forward</span>
+                <span class="font-heading text-3xl font-bold text-astera-teal">{cases[1].metric.after}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Highlight -->
+          <p class="font-body text-sm text-astera-text/80 dark:text-astera-text-soft/80 border-l-2 border-astera-teal pl-4">
+            {cases[1].highlight}
+          </p>
+        </article>
+      </div>
+
+      <!-- Row 2: Large featured card, shifted -->
+      <div class="lg:col-span-8 lg:col-start-3">
+        <article class="bg-astera-navy dark:bg-astera-navy-soft rounded-2xl p-8 lg:p-10 relative overflow-hidden">
+          <!-- Decorative gradient -->
+          <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-astera-teal/10 to-transparent"></div>
+
+          <div class="relative z-10">
+            <!-- Tags -->
+            <div class="flex flex-wrap gap-2 mb-4">
+              {cases[2].tags.map((tag) => (
+                <span class="px-2 py-1 bg-astera-teal/20 text-astera-teal font-mono text-[10px] uppercase rounded">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-center">
+              <div>
+                <!-- Title -->
+                <h3 class="font-heading text-2xl lg:text-3xl font-bold text-astera-white mb-2">
+                  {cases[2].title}
+                </h3>
+                <p class="font-body text-astera-white/60 mb-6">
+                  {cases[2].subtitle}
+                </p>
+
+                <!-- Highlight -->
+                <p class="font-body text-astera-white/80 border-l-2 border-astera-teal pl-4">
+                  {cases[2].highlight}
+                </p>
+              </div>
+
+              <div class="flex justify-center lg:justify-end">
+                <!-- Metric visual -->
+                <div class="text-center">
+                  <p class="font-mono text-xs text-astera-white/50 uppercase mb-2">{cases[2].metric.label}</p>
+                  <div class="flex items-center gap-4">
+                    <div class="px-4 py-2 rounded-lg bg-astera-white/10">
+                      <span class="font-heading text-xl text-astera-white/40">{cases[2].metric.before}</span>
+                    </div>
+                    <span class="material-symbols-rounded text-2xl text-astera-teal">trending_down</span>
+                    <div class="px-4 py-2 rounded-lg bg-astera-teal/20 border border-astera-teal">
+                      <span class="font-heading text-xl font-bold text-astera-teal">{cases[2].metric.after}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-12 text-center">
+      <a href="/casi-studio" class="btn-secondary inline-flex items-center gap-2">
+        Tutti i casi studio
+        <span class="material-symbols-rounded">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>

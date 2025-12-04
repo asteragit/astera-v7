@@ -1,0 +1,136 @@
+---
+/**
+ * Per Chi Lavoriamo - Asymmetric Cards Grid
+ * 4 cards in asymmetric layout:
+ * Row 1: Large + Small
+ * Row 2: Small + Medium
+ */
+
+const cards = [
+  {
+    title: 'Imprese di costruzione',
+    size: 'large',
+    bullets: [
+      'Gare CAM che richiedono documentazione ambientale complessa',
+      'Rischio esclusione per requisiti non conformi',
+      'Supporto end-to-end: dalla partecipazione al dossier finale'
+    ]
+  },
+  {
+    title: 'Produttori di materiali',
+    size: 'small',
+    bullets: [
+      'Necessità di EPD e certificazioni per capitolati',
+      'Orchestrazione dichiarazioni ambientali',
+      'Accesso a gare PNRR e appalti pubblici'
+    ]
+  },
+  {
+    title: 'Stazioni appaltanti / RUP',
+    size: 'small',
+    bullets: [
+      'Verifica conformità CAM dei partecipanti',
+      'Supporto redazione capitolati conformi',
+      'Audit e controlli documentali'
+    ]
+  },
+  {
+    title: 'Progettisti / EPC',
+    size: 'medium',
+    bullets: [
+      'Integrazione requisiti CAM in progettazione',
+      'Calcoli LCA e specifiche ambientali',
+      'Dossier tecnici per gare e autorizzazioni'
+    ]
+  }
+];
+---
+
+<section class="py-24 lg:py-32">
+  <div class="container-astera">
+    <!-- Section Header -->
+    <div class="max-w-2xl mb-16">
+      <p class="font-mono text-sm tracking-widest text-astera-teal uppercase mb-4">
+        Chi supportiamo
+      </p>
+      <h2 class="font-heading text-3xl lg:text-4xl xl:text-5xl font-bold text-astera-navy dark:text-astera-text-soft mb-4">
+        Per chi lavoriamo
+      </h2>
+      <p class="font-body text-lg text-astera-text/70 dark:text-astera-text-soft/70">
+        Supportiamo tutta la filiera delle costruzioni dove la documentazione ambientale è diventata essenziale.
+      </p>
+    </div>
+
+    <!-- Asymmetric Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <!-- Row 1: Large + Small -->
+      <div class="md:col-span-7">
+        <article class="card-hover h-full bg-astera-white dark:bg-astera-night-soft rounded-2xl border border-astera-border-soft dark:border-astera-navy-soft p-6 lg:p-8">
+          <h3 class="font-heading text-xl lg:text-2xl font-bold text-astera-navy dark:text-astera-text-soft mb-4">
+            {cards[0].title}
+          </h3>
+          <ul class="space-y-3">
+            {cards[0].bullets.map((bullet) => (
+              <li class="flex items-start gap-3 text-astera-text/70 dark:text-astera-text-soft/70">
+                <span class="material-symbols-rounded text-lg text-astera-teal mt-0.5 flex-shrink-0">check_circle</span>
+                <span class="font-body text-sm lg:text-base">{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+
+      <div class="md:col-span-5">
+        <article class="card-hover h-full bg-astera-white dark:bg-astera-night-soft rounded-2xl border border-astera-border-soft dark:border-astera-navy-soft p-6 lg:p-8">
+          <h3 class="font-heading text-xl lg:text-2xl font-bold text-astera-navy dark:text-astera-text-soft mb-4">
+            {cards[1].title}
+          </h3>
+          <ul class="space-y-3">
+            {cards[1].bullets.map((bullet) => (
+              <li class="flex items-start gap-3 text-astera-text/70 dark:text-astera-text-soft/70">
+                <span class="material-symbols-rounded text-lg text-astera-teal mt-0.5 flex-shrink-0">check_circle</span>
+                <span class="font-body text-sm">{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+
+      <!-- Row 2: Small + Medium -->
+      <div class="md:col-span-4">
+        <article class="card-hover h-full bg-astera-white dark:bg-astera-night-soft rounded-2xl border border-astera-border-soft dark:border-astera-navy-soft p-6 lg:p-8">
+          <h3 class="font-heading text-xl font-bold text-astera-navy dark:text-astera-text-soft mb-4">
+            {cards[2].title}
+          </h3>
+          <ul class="space-y-3">
+            {cards[2].bullets.map((bullet) => (
+              <li class="flex items-start gap-3 text-astera-text/70 dark:text-astera-text-soft/70">
+                <span class="material-symbols-rounded text-lg text-astera-teal mt-0.5 flex-shrink-0">check_circle</span>
+                <span class="font-body text-sm">{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+
+      <div class="md:col-span-8">
+        <article class="card-hover h-full bg-astera-white dark:bg-astera-night-soft rounded-2xl border border-astera-border-soft dark:border-astera-navy-soft p-6 lg:p-8">
+          <h3 class="font-heading text-xl lg:text-2xl font-bold text-astera-navy dark:text-astera-text-soft mb-4">
+            {cards[3].title}
+          </h3>
+          <ul class="space-y-3">
+            {cards[3].bullets.map((bullet) => (
+              <li class="flex items-start gap-3 text-astera-text/70 dark:text-astera-text-soft/70">
+                <span class="material-symbols-rounded text-lg text-astera-teal mt-0.5 flex-shrink-0">check_circle</span>
+                <span class="font-body text-sm lg:text-base">{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vertical line connector -->
+  <div class="absolute left-1/4 h-full w-px bg-gradient-to-b from-transparent via-astera-navy-soft/20 to-transparent hidden lg:block"></div>
+</section>

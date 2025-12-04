@@ -1,0 +1,152 @@
+---
+/**
+ * Hero Section - Asymmetric Layout
+ * Left: Text block (stepped lower)
+ * Right: Large architectural image with teal overlay
+ * Includes storytelling line that continues to next section
+ */
+---
+
+<section class="relative min-h-screen flex items-center overflow-hidden">
+  <!-- Background subtle grid pattern is inherited from body -->
+
+  <div class="container-astera w-full">
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+      <!-- Left: Text Content (stepped down for asymmetry) -->
+      <div class="lg:col-span-5 lg:mt-24 relative z-10">
+        <!-- Eyebrow -->
+        <p class="font-mono text-sm tracking-widest text-astera-teal uppercase mb-4 animate-fade-in-up">
+          Ingegneria Documentale
+        </p>
+
+        <!-- Main Title -->
+        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-astera-navy dark:text-astera-text-soft leading-[1.1] mb-6 animate-fade-in-up delay-100">
+          LEGAL.<br />
+          TECHNICAL.<br />
+          <span class="text-astera-teal">COMPLIANT.</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="font-body text-lg lg:text-xl text-astera-text/70 dark:text-astera-text-soft/70 max-w-md mb-8 animate-fade-in-up delay-200">
+          Ingegneria documentale per CAM, EPD, CPR e PNRR, con dossier difendibili e audit-ready.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap items-center gap-4 animate-fade-in-up delay-300">
+          <a href="#simulatore" class="btn-primary inline-flex items-center gap-2">
+            <span class="material-symbols-rounded text-xl">play_arrow</span>
+            Analizza una gara CAM
+          </a>
+          <a href="#soluzioni" class="btn-secondary inline-flex items-center gap-2">
+            Scopri le soluzioni
+            <span class="material-symbols-rounded text-lg">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Trust indicator -->
+        <div class="mt-12 pt-8 border-t border-astera-border-soft dark:border-astera-navy-soft animate-fade-in-up delay-400">
+          <p class="font-mono text-xs text-astera-text/50 dark:text-astera-text-soft/50 uppercase tracking-wider">
+            Trusted by Stazioni Appaltanti e Imprese PNRR
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Architectural Image with Teal Overlay -->
+      <div class="lg:col-span-7 relative animate-fade-in delay-200">
+        <!-- Floating card container -->
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+          <!-- Grayscale architectural image (placeholder) -->
+          <div
+            class="aspect-[4/3] lg:aspect-[16/10] bg-astera-navy-soft relative"
+            style="background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80'); background-size: cover; background-position: center; filter: grayscale(100%);"
+          >
+            <!-- Teal gradient overlay -->
+            <div class="absolute inset-0 bg-gradient-to-br from-transparent via-astera-teal/10 to-astera-teal/20"></div>
+
+            <!-- Subtle dark overlay for depth -->
+            <div class="absolute inset-0 bg-astera-navy/20"></div>
+          </div>
+
+          <!-- Floating stats card -->
+          <div class="absolute bottom-6 right-6 bg-astera-white/95 dark:bg-astera-navy/95 backdrop-blur-xl rounded-xl p-4 shadow-lg border border-astera-border-soft dark:border-astera-navy-soft">
+            <div class="flex items-center gap-4">
+              <div class="text-center">
+                <p class="font-heading text-2xl font-bold text-astera-teal">98%</p>
+                <p class="font-mono text-[10px] text-astera-text/60 dark:text-astera-text-soft/60 uppercase">Successo</p>
+              </div>
+              <div class="w-px h-10 bg-astera-border-soft dark:bg-astera-navy-soft"></div>
+              <div class="text-center">
+                <p class="font-heading text-2xl font-bold text-astera-navy dark:text-astera-text-soft">25+</p>
+                <p class="font-mono text-[10px] text-astera-text/60 dark:text-astera-text-soft/60 uppercase">Anni exp.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative elements -->
+        <div class="absolute -top-4 -right-4 w-24 h-24 border border-astera-teal/20 rounded-2xl"></div>
+        <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-astera-teal/10 rounded-xl"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Storytelling Line SVG - starts from hero, curves down -->
+  <svg
+    class="absolute bottom-0 left-1/4 w-full h-64 pointer-events-none hidden lg:block"
+    viewBox="0 0 400 200"
+    preserveAspectRatio="none"
+  >
+    <path
+      id="hero-line"
+      class="storytelling-line"
+      d="M0,0 L100,0 Q150,0 150,50 L150,150 Q150,200 200,200 L400,200"
+      style="--line-length: 600;"
+    />
+    <!-- Animated glow dot -->
+    <circle r="4" fill="url(#tealGlow)">
+      <animateMotion dur="10s" repeatCount="indefinite">
+        <mpath href="#hero-line" />
+      </animateMotion>
+    </circle>
+    <!-- Gradient definition for glow -->
+    <defs>
+      <radialGradient id="tealGlow">
+        <stop offset="0%" stop-color="#1BCFBF" stop-opacity="0.8" />
+        <stop offset="100%" stop-color="#1BCFBF" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce hidden lg:block">
+    <a href="#simulatore" class="flex flex-col items-center gap-2 text-astera-text/40 dark:text-astera-text-soft/40 hover:text-astera-teal transition-colors">
+      <span class="font-mono text-xs uppercase tracking-wider">Scorri</span>
+      <span class="material-symbols-rounded text-xl">keyboard_arrow_down</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  /* Ensure hero takes full viewport */
+  section {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  /* Parallax effect on scroll (via JS in future) */
+  .hero-image {
+    will-change: transform;
+  }
+
+  /* Bounce animation for scroll indicator */
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) translateX(-50%); }
+    50% { transform: translateY(-8px) translateX(-50%); }
+  }
+
+  .animate-bounce {
+    animation: bounce 2s ease-in-out infinite;
+  }
+</style>

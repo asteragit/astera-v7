@@ -1,0 +1,132 @@
+---
+/**
+ * Footer - Minimal, architectural
+ * Logo left, nav center, legal right
+ */
+
+const currentYear = new Date().getFullYear();
+
+const navLinks = [
+  { label: 'Chi siamo', href: '/chi-siamo' },
+  { label: 'Servizi', href: '/servizi' },
+  { label: 'Case Study', href: '/case-study' },
+  { label: 'Risorse', href: '/risorse' },
+  { label: 'Contatti', href: '/contatti' },
+];
+
+const legalLinks = [
+  { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'Cookie Policy', href: '/cookie' },
+  { label: 'Note Legali', href: '/note-legali' },
+];
+---
+
+<footer class="bg-astera-navy text-astera-white">
+  <!-- Main Footer -->
+  <div class="container-astera py-16 lg:py-20">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-8">
+
+      <!-- Logo & Description -->
+      <div class="lg:col-span-4">
+        <a href="/" class="inline-block mb-6">
+          <span class="font-heading text-2xl font-bold tracking-tight">
+            ASTERA<span class="text-astera-teal">.</span>
+          </span>
+        </a>
+        <p class="font-body text-astera-white/70 text-sm leading-relaxed max-w-xs">
+          Compliance ambientale per le costruzioni. Guidiamo imprese e stazioni appaltanti attraverso CAM, EPD, CPR e gli obblighi PNRR/DNSH.
+        </p>
+
+        <!-- Contact -->
+        <div class="mt-8 space-y-3">
+          <a
+            href="mailto:info@asteracompliance.it"
+            class="flex items-center gap-2 text-sm text-astera-white/70 hover:text-astera-teal transition-colors"
+          >
+            <span class="material-symbols-rounded text-lg">mail</span>
+            info@asteracompliance.it
+          </a>
+          <a
+            href="tel:+390712345678"
+            class="flex items-center gap-2 text-sm text-astera-white/70 hover:text-astera-teal transition-colors"
+          >
+            <span class="material-symbols-rounded text-lg">phone</span>
+            +39 071 234 5678
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="lg:col-span-4 lg:text-center">
+        <p class="font-mono text-xs tracking-widest text-astera-teal uppercase mb-6">
+          Navigazione
+        </p>
+        <nav class="flex flex-col gap-3">
+          {navLinks.map((link) => (
+            <a
+              href={link.href}
+              class="font-body text-sm text-astera-white/70 hover:text-astera-white transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <!-- Services Quick Links -->
+      <div class="lg:col-span-4 lg:text-right">
+        <p class="font-mono text-xs tracking-widest text-astera-teal uppercase mb-6">
+          Servizi
+        </p>
+        <nav class="flex flex-col gap-3">
+          <a href="/servizi/cam-audit" class="font-body text-sm text-astera-white/70 hover:text-astera-white transition-colors">
+            CAM Audit
+          </a>
+          <a href="/servizi/epd-support" class="font-body text-sm text-astera-white/70 hover:text-astera-white transition-colors">
+            EPD Support
+          </a>
+          <a href="/servizi/gara-ready" class="font-body text-sm text-astera-white/70 hover:text-astera-white transition-colors">
+            Gara-Ready
+          </a>
+          <a href="/servizi/dnsh-compliance" class="font-body text-sm text-astera-white/70 hover:text-astera-white transition-colors">
+            DNSH Compliance
+          </a>
+          <a href="/servizi/formazione" class="font-body text-sm text-astera-white/70 hover:text-astera-white transition-colors">
+            Formazione
+          </a>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="border-t border-astera-white/10">
+    <div class="container-astera py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Copyright -->
+        <p class="font-mono text-xs text-astera-white/50">
+          © {currentYear} Astera Compliance S.r.l. — P.IVA 00000000000
+        </p>
+
+        <!-- Legal Links -->
+        <nav class="flex flex-wrap gap-6">
+          {legalLinks.map((link) => (
+            <a
+              href={link.href}
+              class="font-mono text-xs text-astera-white/50 hover:text-astera-white/70 transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <!-- Certifications Badge -->
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-rounded text-sm text-astera-gold-soft">verified</span>
+          <span class="font-mono text-xs text-astera-white/50">ISO 9001:2015</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

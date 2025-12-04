@@ -1,0 +1,99 @@
+---
+/**
+ * Numeri & Garanzie - KPIs and Guarantees
+ * 3 key metrics + list of guarantees
+ */
+
+const kpis = [
+  {
+    value: '25+',
+    label: 'anni di diritto degli appalti nel team',
+    icon: 'gavel'
+  },
+  {
+    value: '98%',
+    label: 'tasso di successo su dossier CAM presentati',
+    icon: 'verified'
+  },
+  {
+    value: '0',
+    label: 'rilievi critici sul perimetro Astera in audit formali',
+    icon: 'shield'
+  }
+];
+
+const guarantees = [
+  {
+    title: 'SLA di risposta e consegna',
+    description: 'Tempi certi, comunicati in anticipo e rispettati.'
+  },
+  {
+    title: 'Penali sui ritardi',
+    description: 'Se non consegniamo nei tempi, sconto sul fee.'
+  },
+  {
+    title: 'Acceptance Test binario',
+    description: 'O il dossier passa la verifica, o lo rifacciamo.'
+  },
+  {
+    title: 'Politica di Clock-Stop',
+    description: 'Se servono info dal cliente, il timer si ferma.'
+  }
+];
+---
+
+<section class="py-24 lg:py-32">
+  <div class="container-astera">
+    <!-- Section Header -->
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <p class="font-mono text-sm tracking-widest text-astera-teal uppercase mb-4">
+        Impegno misurabile
+      </p>
+      <h2 class="font-heading text-3xl lg:text-4xl xl:text-5xl font-bold text-astera-navy dark:text-astera-text-soft mb-4">
+        Cosa garantiamo, oltre ai documenti
+      </h2>
+    </div>
+
+    <!-- KPIs Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      {kpis.map((kpi) => (
+        <div class="bg-astera-bg-soft dark:bg-astera-night-soft rounded-2xl p-8 text-center border border-astera-border-soft dark:border-astera-navy-soft">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-astera-teal/10 flex items-center justify-center">
+            <span class="material-symbols-rounded text-2xl text-astera-teal">{kpi.icon}</span>
+          </div>
+          <p class="font-heading text-5xl lg:text-6xl font-bold text-astera-navy dark:text-astera-text-soft mb-2">
+            {kpi.value}
+          </p>
+          <p class="font-body text-sm text-astera-text/60 dark:text-astera-text-soft/60">
+            {kpi.label}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Guarantees -->
+    <div class="max-w-3xl mx-auto">
+      <h3 class="font-heading text-xl font-bold text-astera-navy dark:text-astera-text-soft mb-8 text-center">
+        Le nostre garanzie operative
+      </h3>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {guarantees.map((guarantee) => (
+          <div class="flex items-start gap-4 p-4 rounded-xl bg-astera-white dark:bg-astera-night-soft border border-astera-border-soft dark:border-astera-navy-soft">
+            <div class="w-10 h-10 rounded-lg bg-astera-teal/10 flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-rounded text-xl text-astera-teal">check_circle</span>
+            </div>
+            <div>
+              <p class="font-heading font-semibold text-astera-navy dark:text-astera-text-soft mb-1">
+                {guarantee.title}
+              </p>
+              <p class="font-body text-sm text-astera-text/60 dark:text-astera-text-soft/60">
+                {guarantee.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
